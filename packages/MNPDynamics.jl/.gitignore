@@ -1,0 +1,16 @@
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+/deps/deps.jl
+/docs/build
+examples/tmp
+examples/paper/tensorboard_logs
+tmp
+*.h5
+*.bson
+*.pdf
+#*.svg
+*.bin
+*.png
+
+Manifest.toml
