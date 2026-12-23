@@ -1,0 +1,76 @@
+name = "CTReco"
+uuid = "d94f74ea-80c2-4f73-9daf-a600daa04581"
+version = "0.1.0"
+authors = ["Niklas Hackelberg <nHackel@users.noreply.github.com> and contributors"]
+
+[deps]
+AbstractImageReconstruction = "a4b4fdbf-6459-4ec9-990d-77e1fa24a91b"
+Adapt = "79e6a3ab-5dfb-504d-930d-738a2a938a0e"
+CTOperators = "99c336b8-d208-42d5-a173-9011a20607ec"
+Compat = "34da2185-b29b-5c13-b0c7-acf172513d20"
+FFTL = "b53ef638-a7f0-46a4-97a9-16ee08a896af"
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+LinearOperatorCollection = "a4a2c56f-fead-462a-a3ab-85921a5f2575"
+LinearOperators = "5c8ed15e-5a4c-59e4-a42b-c7e8811fb125"
+Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
+RegularizedLeastSquares = "1e9c538a-f78c-5de5-8ffb-0b6dbe892d23"
+RelocatableFolders = "05181044-ff0b-4ac5-8273-598c1e38db00"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+Tomograms = "a558cd07-c343-4fc3-8cfc-66b31d775242"
+TomographicProblems = "b54b7fca-52f0-4877-80a2-d07011eef603"
+
+[weakdeps]
+ImageGeoms = "9ee76f2b-840d-4475-b6d6-e485c9297852"
+Sinograms = "02a14def-c6e6-4ab0-b2df-0ab64bc8cdd7"
+
+[sources]
+AbstractImageReconstruction = {path = "../AbstractImageReconstruction"}
+CTOperators = {path = "../CTOperators"}
+RegularizedLeastSquares = {path = "../RegularizedLeastSquares"}
+Tomograms = {path = "../Tomograms.jl"}
+TomographicProblems = {path = "../TomographicProblems.jl"}
+
+[extensions]
+CTRecoImageGeomsExt = "ImageGeoms"
+CTRecoSinogramsExt = "Sinograms"
+
+[compat]
+AbstractImageReconstruction = "0.7"
+Adapt = "4"
+Aqua = "0.8"
+CTOperators = "0.4"
+Compat = "4.10"
+FFTL = "0.1"
+ImageGeoms = "0.11"
+ImagePhantoms = "0.8"
+KernelAbstractions = "0.9, 0.10"
+LinearAlgebra = "1"
+LinearOperatorCollection = "2.5.1"
+LinearOperators = "2"
+Random = "1"
+Reexport = "1"
+RegularizedLeastSquares = "0.17"
+RelocatableFolders = "1"
+Sinograms = "0.5"
+StaticArrays = "1"
+Test = "1"
+TestItemRunner = "1"
+Tomograms = "0.2.1"
+TomographicProblems = "0.1"
+julia = "1.10"
+
+[extras]
+Adapt = "79e6a3ab-5dfb-504d-930d-738a2a938a0e"
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+ImageGeoms = "9ee76f2b-840d-4475-b6d6-e485c9297852"
+ImagePhantoms = "71a99df6-f52c-4da1-bd2a-69d6f37f3252"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Sinograms = "02a14def-c6e6-4ab0-b2df-0ab64bc8cdd7"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+TestItemRunner = "f8b46487-2199-4994-9208-9a1283c18c0a"
+
+[targets]
+test = ["Adapt", "Aqua", "ImageGeoms", "ImagePhantoms", "LinearAlgebra", "Random", "Sinograms", "StaticArrays", "Test", "TestItemRunner"]

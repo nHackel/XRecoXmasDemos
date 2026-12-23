@@ -1,0 +1,24 @@
+modality = "CT"
+syntax = 1
+version = "0.1.0"
+
+[plan]
+_type = "CTReco.AnalyticReconstruction"
+
+    [plan.preprocessing]
+    _type = "CTReco.LineIntegralParameters"
+
+        [plan.preprocessing.dark]
+        _type = "CTReco.DarkField"
+
+        [plan.preprocessing.drift]
+        _type = "CTReco.NoDriftCorrection"
+
+        [plan.preprocessing.flat]
+        _type = "CTReco.FlatField"
+
+    [plan.reconstruction]
+    _type = "CTReco.FDKParameters"
+
+        [plan.reconstruction.grid]
+        _type = "CTReco.ImageGridParameters"
