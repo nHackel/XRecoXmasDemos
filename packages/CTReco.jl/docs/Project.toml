@@ -1,0 +1,21 @@
+[deps]
+CTReco = "d94f74ea-80c2-4f73-9daf-a600daa04581"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+ImagePhantoms = "71a99df6-f52c-4da1-bd2a-69d6f37f3252"
+ImageQualityIndexes = "2996bd0c-7a13-11e9-2da2-2f5ce47296a9"
+JLArrays = "27aeb0d3-9eb9-45fb-866b-73c2ecf80fcb"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Literate = "98b081ad-f1c9-55d3-8b20-4c87d4299306"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Sinograms = "02a14def-c6e6-4ab0-b2df-0ab64bc8cdd7"
+
+[sources]
+CTReco = {path = ".."}
+
+[compat]
+CairoMakie = "0.15"
+Documenter = "1"
+ImagePhantoms = "0.8"
+ImageQualityIndexes = "0.3"
+Literate = "2"
