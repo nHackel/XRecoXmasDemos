@@ -1,0 +1,7 @@
+[deps]
+Atelier = "15486e3e-da15-4bdb-bbbb-ecf7465c36c0"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+WGLMakie = "276b4fcb-3e11-5398-bf8b-a0c2d153d008"
+
+[sources]
+Atelier = {path = ".."}
