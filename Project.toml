@@ -1,0 +1,56 @@
+name = "XRecoDemo"
+uuid = "5b0f2c0e-6d0f-4c55-9d1c-2f0d3a7e8c11"
+version = "0.1.0"
+
+[deps]
+AbstractImageReconstruction = "a4b4fdbf-6459-4ec9-990d-77e1fa24a91b"
+Atelier = "15486e3e-da15-4bdb-bbbb-ecf7465c36c0"
+CTOperators = "99c336b8-d208-42d5-a173-9011a20607ec"
+CTReco = "d94f74ea-80c2-4f73-9daf-a600daa04581"
+FFTW = "7a1cc6ca-52ef-59f5-83cd-3a7055c09341"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
+MNPDynamics = "f81e04c9-20b8-526d-9626-780ee78293fb"
+MPIFiles = "371237a9-e6c1-5201-9adb-3d8cfa78fa9f"
+MPIReco = "e4246700-6248-511e-8146-a1d1f47669d2"
+Meshing = "e6723b4c-ebff-59f1-b4b7-d97aa5274f73"
+PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+RegularizedLeastSquares = "1e9c538a-f78c-5de5-8ffb-0b6dbe892d23"
+Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+Tomograms = "a558cd07-c343-4fc3-8cfc-66b31d775242"
+TomographicProblems = "b54b7fca-52f0-4877-80a2-d07011eef603"
+WGLMakie = "276b4fcb-3e11-5398-bf8b-a0c2d153d008"
+
+[sources]
+AbstractImageReconstruction = {path = "../AbstractImageReconstruction"}
+Atelier = {path = "../Atelier.jl"}
+CTOperators = {path = "../CTOperators"}
+CTReco = {path = "../CTReco.jl"}
+MNPDynamics = {path = "../MNPDynamics.jl"}
+MPIFiles = {path = "../MPIFiles.jl"}
+MPIReco = {path = "../MPIReco.jl"}
+RegularizedLeastSquares = {path = "../RegularizedLeastSquares"}
+Tomograms = {path = "../Tomograms.jl"}
+TomographicProblems = {path = "../TomographicProblems.jl"}
+
+[compat]
+FFTW = "1.10.0"
+LinearAlgebra = "1.13.0"
+Logging = "1.11.0"
+Meshing = "0.7.1"
+PrecompileTools = "1.4.0"
+Random = "1.11.0"
+Serialization = "1.11.0"
+StaticArrays = "1.9.26"
+Statistics = "1.11.5"
+WGLMakie = "0.13.17"
+julia = "1.13"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
