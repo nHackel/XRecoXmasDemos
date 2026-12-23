@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; overflow: hidden; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body { background: linear-gradient(160deg, #eef2f5, #dde5ea); }
+  .term { position: absolute; left: 50%; top: 50%; width: 520px; transform: translate(-50%, -50%);
+          background: #1f2a30; border-radius: 10px; box-shadow: 0 18px 50px rgba(20,40,50,.28); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 7px; padding-left: 12px; position: relative; }
+  .term .bar { height: 26px; background: #2c3940; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .term pre { margin: 0; padding: 18px 20px 26px; color: #e4ecef; font: 20px Menlo, Consolas, monospace; }
+  .cur { display: inline-block; width: 10px; height: 22px; background: #e4ecef; vertical-align: -4px; }
+  .win { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 10px; overflow: hidden;
+         background: #fff; box-shadow: 0 22px 60px rgba(20,40,50,.30), 0 0 0 1px rgba(0,0,0,.08); }
+  .win .bar { height: 24px; background: #eceff1; border-bottom: 1px solid #d9dee2; font-size: 12px; color: #4c636f; }
+  .win .title { position: absolute; left: 0; right: 0; text-align: center; }
+  .win img { display: block; }
+  .pointer { position: absolute; width: 22px; height: 30px; margin: -2px 0 0 -3px; pointer-events: none;
+             filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .ripple { position: absolute; border-radius: 50%; border: 3px solid #179c7d; pointer-events: none; }
+  .caption { position: absolute; left: 50%; transform: translateX(-50%); max-width: 80%; padding: 10px 18px;
+             border-radius: 8px; background: rgba(31,42,48,.88); color: #fff; font-size: 19px; line-height: 1.35;
+             text-align: center; }
+</style></head><body>
+<div class="term" id="term"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span></div>
+<pre>$ <span id="typed"></span><span class="cur" id="cur"></span></pre></div>
+<div class="win" id="win"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="title" id="title"></span></div><img id="img"></div>
+<div class="ripple" id="ripple"></div>
+<svg class="pointer" id="pointer" viewBox="0 0 22 30"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 16 L20 16 Z" fill="#fff" stroke="#1f2a30" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="caption" id="caption"></div>
+<script>
+  // Draws one frame of the stage. s: stage size and layout (set once), f: the frame's state.
+  let S;
+  function setup(s) {
+    S = s;
+    document.body.style.width = s.width + "px"; document.body.style.height = s.height + "px";
+    document.getElementById("title").textContent = s.title;
+    const c = document.getElementById("caption"); c.style.bottom = s.captionBottom + "px";
+    return true;
+  }
+  async function render(f) {
+    const show = (id, on) => { document.getElementById(id).style.display = on ? "" : "none"; };
+    show("term", f.term > 0); document.getElementById("term").style.opacity = f.term;
+    document.getElementById("typed").textContent = f.typed;
+    document.getElementById("cur").style.visibility = f.cursor ? "visible" : "hidden";
+    const win = document.getElementById("win"), img = document.getElementById("img");
+    show("win", !!f.src);
+    let left = 0, top = 0;
+    if (f.src) {
+      if (img.getAttribute("src") !== f.src) { img.src = f.src; await img.decode().catch(() => {}); }
+      const w = Math.round(f.w * S.scale), h = Math.round(f.h * S.scale);
+      img.style.width = w + "px"; img.style.height = h + "px";
+      top = Math.round(S.centerY - (h + 24) / 2); win.style.top = top + "px";
+      left = Math.round(S.width / 2 - w / 2); top += 24;
+    }
+    const p = document.getElementById("pointer"), r = document.getElementById("ripple");
+    show("pointer", f.src && f.px !== null);
+    if (f.src && f.px !== null) { p.style.left = (left + f.px * S.scale) + "px"; p.style.top = (top + f.py * S.scale) + "px"; }
+    show("ripple", f.src && f.ripple >= 0);
+    if (f.src && f.ripple >= 0) {
+      const d = 14 + 46 * f.ripple;
+      r.style.width = r.style.height = d + "px"; r.style.opacity = 1 - f.ripple;
+      r.style.left = (left + f.px * S.scale - d / 2 - 3) + "px"; r.style.top = (top + f.py * S.scale - d / 2 - 3) + "px";
+    }
+    const c = document.getElementById("caption");
+    show("caption", f.caption !== "" && f.captionAlpha > 0);
+    c.textContent = f.caption; c.style.opacity = f.captionAlpha;
+    await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+    return true;
+  }
+</script>
+</body></html>

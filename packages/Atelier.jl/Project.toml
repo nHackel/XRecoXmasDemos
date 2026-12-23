@@ -1,0 +1,42 @@
+name = "Atelier"
+uuid = "15486e3e-da15-4bdb-bbbb-ecf7465c36c0"
+version = "0.1.0"
+authors = ["Tobias Knopp"]
+
+[deps]
+Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+Bonito = "824d6782-a2ef-11e9-3a09-e5662e0c26f8"
+BonitoWidgets = "62a4b9e4-7ee6-4bfa-b661-80bcb0a47665"
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Electron = "a1bb12fb-d4d1-54b4-b10a-ee7951ef7ad3"
+FFMPEG_jll = "b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+InteractiveUtils = "b77e0a4c-d291-57a0-90e8-8db25a27a240"
+Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
+PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
+Sockets = "6462fe0b-24de-5631-8697-dd941f90decc"
+WGLMakie = "276b4fcb-3e11-5398-bf8b-a0c2d153d008"
+
+[compat]
+Base64 = "1"
+Bonito = "5.3"
+BonitoWidgets = "0.1.4"
+Dates = "1"
+Electron = "7"
+FFMPEG_jll = "9"
+HTTP = "2"
+InteractiveUtils = "1"
+Logging = "1"
+PrecompileTools = "1"
+Random = "1"
+Sockets = "1"
+Test = "1"
+WGLMakie = "0.13"
+julia = "1.11"
+
+[extras]
+HTTP = "cd3eb016-35fb-5094-929b-558a96fad6f3"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test", "HTTP", "Random"]
