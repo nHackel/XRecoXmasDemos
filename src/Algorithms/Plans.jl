@@ -1,0 +1,52 @@
+# The registry of the modality MPI, plans and reconstruction by name
+
+const DEFAULT_PLANS_PATH = @path joinpath(@__DIR__, "..", "..", "config")
+const PLANS = PlanRegistry(modules = [MPIReco, MPIFiles, RegularizedLeastSquares, TomographicProblems])
+AbstractImageReconstruction.registry(::MPI) = PLANS
+
+export MPIRecoPlan
+"""
+    MPIRecoPlan(name; kwargs...) -> RecoPlan
+
+The plan `name` of the modality [`MPI`](@ref) with the parameters `kwargs` set: `RecoPlan(MPI(),
+name; kwargs...)` of AbstractImageReconstruction.jl. `name` is the name of a plan of MPIReco such as `"SinglePatch"`,
+of a plan in a folder added with `addplans!(MPI(), folder)` or listed in the environment variable
+`MPIRECO_PLAN_DIRS`, or the path of a plan file. `build(plan)` gives the algorithm.
+"""
+MPIRecoPlan(name::AbstractString; kwargs...) = RecoPlan(MPI(), name; kwargs...)
+
+"""
+    reconstruct(name::AbstractString, data::MPIFile; cache = false, kwargs...)
+
+Reconstruct `data` with the plan `name` of the modality [`MPI`](@ref), with the parameters `kwargs`:
+`reconstruct(MPI(), name, data; cache, kwargs...)` of AbstractImageReconstruction.jl. `name` is the name of a
+plan, such as `"SinglePatch"`, or the path of a plan file, see [`MPIRecoPlan`](@ref). With `cache = true`, the plan
+is loaded once and later calls reuse its cached results, such as the system matrix.
+
+# Examples
+```julia
+julia> mdf = MPIFile("data.mdf");
+
+julia> reconstruct("SinglePatch", mdf; solver = Kaczmarz, penalties = [L2(0.3f0)], iterations = 10, frames = 1:10, ...)
+```
+"""
+AbstractImageReconstruction.reconstruct(name::AbstractString, data::Union{MPIFile, AbstractArray}; kwargs...) =
+  reconstruct(MPI(), name, data; kwargs...)
+"""
+    reconstruct(f, name::AbstractString, data; kwargs...)
+
+Attach a callback `f(solver, frame, iteration)` to the reconstruction, passed as the `callbacks` keyword argument to
+the solver, which takes a callback or a vector of callbacks. For more information on solver callbacks, see the
+RegularizedLeastSquares documentation.
+"""
+AbstractImageReconstruction.reconstruct(f, name::AbstractString, data; kwargs...) =
+  reconstruct(name, data; kwargs..., callbacks = f)
+
+# The folders of the environment variable are searched before the plans of MPIReco
+function addplandirs()
+  addplans!(MPI(), DEFAULT_PLANS_PATH)
+  for dir in filter(!isempty, split(get(ENV, "MPIRECO_PLAN_DIRS", ""), ","))
+    @debug "Adding the plan folder $dir"
+    addplans!(MPI(), dir)
+  end
+end
