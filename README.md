@@ -1,0 +1,19 @@
+# TomographicProblems.jl
+
+TomographicProblems.jl solves linear inverse problems on named domains, independent of the imaging modality.
+A problem states the operator, the measured data with its domain, the domain of the unknown,
+penalties and constraints; solver specs say how to solve it, and TomographicProblems translates both into the
+details of a solver backend such as
+[RegularizedLeastSquares.jl](https://github.com/JuliaImageRecon/RegularizedLeastSquares.jl).
+Independent blocks run serially or in parallel, and images come back as
+[Tomograms.jl](https://github.com/JuliaImageRecon/Tomograms.jl) `Tomogram`s. Modality packages keep
+loading data, pre- and post-processing and building their problems.
+
+[![](https://img.shields.io/badge/docs-dev-blue.svg)](https://JuliaImageRecon.github.io/TomographicProblems.jl/dev)
+[![Build Status](https://github.com/JuliaImageRecon/TomographicProblems.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/JuliaImageRecon/TomographicProblems.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![codecov](https://codecov.io/gh/JuliaImageRecon/TomographicProblems.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/JuliaImageRecon/TomographicProblems.jl)
+
+> [!IMPORTANT]
+> TomographicProblems.jl is early in its development, and its interface may still change.
+
+Part of the [JuliaImageRecon](https://github.com/JuliaImageRecon) family.

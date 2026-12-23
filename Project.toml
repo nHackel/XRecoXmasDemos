@@ -1,0 +1,45 @@
+name = "TomographicProblems"
+uuid = "b54b7fca-52f0-4877-80a2-d07011eef603"
+version = "0.1.0"
+authors = ["Niklas Hackelberg <nHackel@users.noreply.github.com> and contributors"]
+
+[deps]
+CommonSolve = "38540f10-b2f7-11e9-35d8-d573e4eb0ff2"
+Compat = "34da2185-b29b-5c13-b0c7-acf172513d20"
+OhMyThreads = "67456a42-1dca-4109-a031-0a68de7e3ad5"
+RegularizedLeastSquares = "1e9c538a-f78c-5de5-8ffb-0b6dbe892d23"
+Tomograms = "a558cd07-c343-4fc3-8cfc-66b31d775242"
+
+[weakdeps]
+AbstractImageReconstruction = "a4b4fdbf-6459-4ec9-990d-77e1fa24a91b"
+
+[sources]
+AbstractImageReconstruction = {path = "../AbstractImageReconstruction"}
+RegularizedLeastSquares = {path = "../RegularizedLeastSquares"}
+Tomograms = {path = "../Tomograms.jl"}
+
+[extensions]
+TomographicProblemsAbstractImageReconstructionExt = "AbstractImageReconstruction"
+
+[compat]
+AbstractImageReconstruction = "0.7"
+Aqua = "0.8"
+CommonSolve = "0.2"
+Compat = "4.10"
+OhMyThreads = "0.8"
+Random = "1"
+RegularizedLeastSquares = "0.17"
+Test = "1"
+TestItemRunner = "1"
+Tomograms = "0.2"
+julia = "1.10"
+
+[extras]
+AbstractImageReconstruction = "a4b4fdbf-6459-4ec9-990d-77e1fa24a91b"
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+TestItemRunner = "f8b46487-2199-4994-9208-9a1283c18c0a"
+
+[targets]
+test = ["AbstractImageReconstruction", "Aqua", "Random", "Test", "TestItemRunner"]
