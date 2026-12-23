@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 60" width="210" height="60">
+  <path d="M28 5 L40 22 H34 L45 37 H38 L50 52 H6 L18 37 H11 L22 22 H16 Z" fill="#1E6B3C"/>
+  <rect x="24" y="52" width="8" height="6" fill="#74431A"/>
+  <circle cx="28" cy="6" r="3.4" fill="#D9A520"/>
+  <circle cx="24" cy="30" r="3" fill="#B3202C"/><circle cx="35" cy="44" r="3" fill="#D9A520"/><circle cx="18" cy="46" r="3" fill="#B3202C"/>
+  <text x="62" y="28" font-family="sans-serif" font-size="19" font-weight="700" fill="#123A22">XReco</text>
+  <text x="62" y="48" font-family="sans-serif" font-size="16" fill="#B3202C">Xmas Demo</text>
+</svg>
